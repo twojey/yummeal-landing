@@ -4,7 +4,6 @@ import {
   Camera,
   ChefHat,
   Check,
-  Gift,
   ListChecks,
   PlayCircle,
   Smartphone,
@@ -265,7 +264,6 @@ const APP_FACTS: [React.ElementType, string][] = [
   [Camera, 'Tu prends ton frigo en photo.'],
   [ChefHat, 'L’appli te dit quoi cuisiner avec ce que tu as.'],
   [PlayCircle, 'Chaque recette a sa vidéo.'],
-  [Gift, 'L’appli est gratuite.'],
 ];
 
 const FILM = [
@@ -577,7 +575,7 @@ const Creators: React.FC = () => {
             <div className="mt-10 flex items-end gap-4">
               <CountUp to={18000} className="font-heading text-6xl font-extrabold leading-none tracking-[-0.03em] text-[#FF8C42] md:text-7xl" />
               <p className={`pb-1 text-[17px] leading-snug ${SOFT}`}>
-                recettes, presque toutes
+                recettes, toutes
                 <br />
                 avec leur vidéo.
               </p>
@@ -660,7 +658,7 @@ const Creators: React.FC = () => {
 
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              [Coins, '5 €', 'par vidéo validée', 'Même si elle a peu de vues. Tu ne rends jamais rien.'],
+              [Coins, '5 €', 'minimum par vidéo validée', 'Même si elle a peu de vues. Tu ne rends jamais rien.'],
               [TrendingUp, '+1 €', 'tous les 1 000 vues', 'Plus ta vidéo est vue, plus tu gagnes. Jusqu’à 500 € par vidéo.'],
               [Gem, 'Bonus', 'si d’autres refont ton idée', 'Tu touches une part de ce que leurs vidéos rapportent.'],
             ].map(([Icon, big, unit, text], k) => (
