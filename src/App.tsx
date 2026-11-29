@@ -119,10 +119,15 @@ function App() {
   // qu'en français. En polonais on sert un pied réduit et explicite plutôt
   // qu'une grille de liens vers des pages que le visiteur ne peut pas lire.
   const piedComplet = locale === 'fr';
+  const pageCreators = /^\/creators\/?$/.test(location.pathname);
 
   return (
     <div className="min-h-screen bg-[#FFFAF0] px-4 md:px-8">
-      {/* Navigation */}
+      {/* Navigation (absente sur /creators : la page a son propre en-tête,
+          sans liens vers le reste du site, pour garder le visiteur dans le
+          funnel créateurs et ses pixels dédiés) */}
+      {!pageCreators && (
+      <>
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md">
         <div className="max-w-6xl mx-auto px-4 md:px-8">
           <div className="flex items-center justify-between h-16">
@@ -206,6 +211,8 @@ function App() {
           )}
         </div>
       </nav>
+      </>
+      )}
 
       <Routes>
         <Route path="/" element={<HomePage />} />

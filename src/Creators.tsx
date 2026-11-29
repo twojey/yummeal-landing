@@ -31,6 +31,7 @@ import FormatCuisine from './assets-creators/format-cuisine.webp';
 import FormatFaceCamera from './assets-creators/format-face-camera.webp';
 import FormatAppli from './assets-creators/format-appli.webp';
 import { trackRecruitmentEvent } from './utils/facebookPixel';
+import YummealLogo from './loveshot_logo.png';
 import { trackTikTokEvent } from './utils/tiktokPixel';
 
 /*
@@ -460,8 +461,22 @@ const Creators: React.FC = () => {
 
   return (
     // Le layout du site ajoute px-4 / md:px-8 : on les annule pour des sections pleine largeur.
-    <div ref={rootRef} className={`-mx-4 md:-mx-8 overflow-x-hidden ${INK}`}>
+    <div ref={rootRef} className={`relative -mx-4 md:-mx-8 overflow-x-hidden ${INK}`}>
       <style>{PAGE_CSS}</style>
+
+      {/* En-tête propre à la page (le menu du site est masqué sur /creators) :
+          pas de lien vers le reste du site, on reste dans le funnel. */}
+      <header className="absolute inset-x-0 top-0 z-20 px-5 md:px-8">
+        <div className={`${WRAP} flex h-16 items-center justify-between`}>
+          <span className="flex items-center gap-2">
+            <img src={YummealLogo} alt="" width={32} height={32} className="h-8 w-8" />
+            <span className="font-heading text-xl font-bold text-[#FF8C42]">Yummeal</span>
+          </span>
+          <span className="rounded-full bg-white/80 px-3 py-1 text-[12px] font-bold text-[#5B524B] ring-1 ring-[#F0E6D8]">
+            Programme créateurs
+          </span>
+        </div>
+      </header>
 
       {/* 1. Hero */}
       <section ref={heroRef} className="relative px-5 pb-20 pt-24 md:px-8 md:pb-28 md:pt-36">
@@ -478,7 +493,7 @@ const Creators: React.FC = () => {
               <span className="cr-shine">{line2}</span>
             </h1>
             <p className={`mt-6 max-w-[34rem] text-[17px] leading-relaxed md:text-xl ${SOFT}`}>
-              Yummeal est une appli de recettes. Tu fais des vidéos avec l’appli : en cuisine ou face caméra.{' '}
+              Yummeal est une appli de repas. Présente l’app en vidéo : en cuisine ou face caméra.{' '}
               <b className={INK}>Chaque vidéo validée est payée.</b>
             </p>
             <ul className="mt-6 flex flex-wrap gap-2 text-[13px] font-semibold">
