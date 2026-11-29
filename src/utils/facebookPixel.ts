@@ -64,17 +64,25 @@ export const initFacebookPixel = (): void => {
     return;
   }
 
-  // Création de la fonction fbq
-  const fbq = function(command: string, ...args: unknown[]): void {
-    if (!fbq.queue) fbq.queue = [] as unknown[][];
-    fbq.queue.push([command, ...args]);
+  // Stub officiel Meta. Une fois fbevents.js chargé, il pose fbq.callMethod :
+  // les appels suivants DOIVENT passer par lui. L'ancien stub maison mettait
+  // tout en file pour toujours : seuls les events tirés avant le chargement
+  // partaient (PageView, ViewContent) ; Lead au clic, SubmitApplication après
+  // envoi du formulaire, etc. étaient perdus (constaté le 29/11/2026).
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const fbq: any = function(...args: unknown[]): void {
+    if (fbq.callMethod) {
+      // eslint-disable-next-line prefer-spread -- this = fbq, comme le snippet officiel
+      fbq.callMethod.apply(fbq, args);
+    } else {
+      fbq.queue.push(args);
+    }
   };
 
-  // Initialisation des propriétés
-  fbq.queue = [] as unknown[][];
+  fbq.queue = [] as unknown[];
   fbq.loaded = true;
   fbq.version = '2.0';
-  fbq.push = Array.prototype.push;
+  fbq.push = fbq;
 
   // Assignation à window
   window.fbq = fbq;

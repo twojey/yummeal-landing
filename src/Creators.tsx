@@ -87,7 +87,7 @@ function heroTitle(): [string, string] {
   return VARIANTS[v] ?? VARIANTS[DEFAULT_VARIANT];
 }
 
-// Propage fbclid/ttclid vers la page Kroaze : les pixels officiels les
+// Propage fbclid/ttclid (et les UTM) vers la page Kroaze : les pixels officiels les
 // capturent automatiquement au chargement (cookies _fbc / _ttp), ce qui
 // permet à Meta/TikTok de relier cette étape à l'event ViewContent puis
 // CompleteRegistration côté Kroaze, malgré le changement de domaine.
@@ -99,6 +99,11 @@ function buildApplyUrl(): string {
   const ttclid = current.get('ttclid');
   if (fbclid) forwarded.set('fbclid', fbclid);
   if (ttclid) forwarded.set('ttclid', ttclid);
+  // UTM aussi : Kroaze les enregistre avec la candidature (quelle pub l'a amenée).
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
+    const v = current.get(k);
+    if (v) forwarded.set(k, v);
+  }
   const qs = forwarded.toString();
   return qs ? `${APPLY_URL}?${qs}` : APPLY_URL;
 }

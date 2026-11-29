@@ -81,8 +81,9 @@ export const initTikTokPixel = (): void => {
   injectTikTokSnippet();
 
   // Les méthodes page/track existent immédiatement (elles pushent dans la queue)
+  // page() est l'event de vue de page de TikTok ; « PageView » n'est pas un
+  // event standard TikTok et faisait doublon.
   window.ttq?.page?.();
-  window.ttq?.track?.('PageView');
   console.log('[TikTok Pixel] Initialisé (snippet injecté)');
 };
 
