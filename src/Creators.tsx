@@ -60,7 +60,7 @@ import { trackTikTokEvent } from './utils/tiktokPixel';
  * Tutoiement, sans écriture inclusive (décision du 21/09).
  */
 
-const APPLY_URL = 'https://kroaze-business.vercel.app/candidater/yummeal';
+const APPLY_URL = 'https://kroaze.com/candidater/yummeal';
 
 /** Offre Yummeal (Kroaze). */
 const ADVANCE = 5; // € par vidéo validée
