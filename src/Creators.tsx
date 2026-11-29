@@ -106,7 +106,7 @@ function buildApplyUrl(): string {
 function trackApply() {
   // Events standard seulement (Lead : pixel recrutement dédié, aucun mélange avec l'app).
   trackRecruitmentEvent('Lead', { content_name: 'creators_apply' });
-  trackTikTokEvent('ClickButton', { content_name: 'creators_apply' });
+  trackTikTokEvent('Lead', { content_name: 'creators_apply' });
 }
 
 /* ---------- Animations (CSS propre à la page) ---------- */

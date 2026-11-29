@@ -370,8 +370,9 @@ function LeadForm({ source }: { source: string }) {
       });
       if (!res.ok) throw new Error(`http ${res.status}`);
       setState('done');
-      trackRecruitmentEvent('Lead', { content_name: 'ambassadeur_lead', source });
-      trackTikTokEvent('SubmitForm', { content_name: 'ambassadeur_lead' });
+      // Candidature envoyée : même event que l'envoi sur Kroaze, sur les 2 régies.
+      trackRecruitmentEvent('SubmitApplication', { content_name: 'ambassadeur_lead', source });
+      trackTikTokEvent('SubmitApplication', { content_name: 'ambassadeur_lead' });
     } catch {
       setState('error');
     }
