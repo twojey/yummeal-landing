@@ -260,7 +260,6 @@ const FAQ = [
 
 function ApplyButton({ className = '' }: { className?: string }) {
   const handleClick = () => {
-    trackRecruitmentEvent('ClickApply', { content_name: 'ambassadeur_apply' }, true);
     trackTikTokEvent('ClickButton', { content_name: 'ambassadeur_apply' });
   };
   return (

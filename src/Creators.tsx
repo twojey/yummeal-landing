@@ -104,7 +104,8 @@ function buildApplyUrl(): string {
 }
 
 function trackApply() {
-  trackRecruitmentEvent('ClickApply', { content_name: 'creators_apply' }, true);
+  // Events standard seulement (Lead : pixel recrutement dédié, aucun mélange avec l'app).
+  trackRecruitmentEvent('Lead', { content_name: 'creators_apply' });
   trackTikTokEvent('ClickButton', { content_name: 'creators_apply' });
 }
 
@@ -439,6 +440,7 @@ const Creators: React.FC = () => {
   // Funnel créateurs : arrivée sur la page de vente (pixel recrutement seul).
   useEffect(() => {
     trackRecruitmentEvent('ViewContent', { content_name: 'creators_lp' });
+    trackTikTokEvent('ViewContent', { content_name: 'creators_lp' });
   }, []);
 
   // Bouton fixe sur mobile : visible après le hero, masqué sur le dernier appel.
