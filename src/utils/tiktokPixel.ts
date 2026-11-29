@@ -8,11 +8,20 @@ declare global {
   }
 }
 
+import { isRecruitmentPath } from './facebookPixel';
+
 const TIKTOK_PIXEL_ID = 'D52PA73C77U9OKD595VG';
+
+/**
+ * Pixel TikTok dédié au recrutement créateurs (« Kroaze - YML », créé le
+ * 29/11/2026, compte « Yummeal ads »). Chargé À LA PLACE du pixel de l'app
+ * sur /creators et /ambassadeur. Même ID dans la marque Yummeal sur Kroaze.
+ */
+export const RECRUITMENT_TIKTOK_PIXEL_ID = 'DC60VFRC77UDILIQK3G0';
 
 let snippetInjected = false;
 
-const TIKTOK_SNIPPET = `!function (w, d, t) {
+const tiktokSnippet = (pixelId: string): string => `!function (w, d, t) {
   w.TiktokAnalyticsObject = t;
   var ttq = w[t] = w[t] || [];
   ttq.methods = ["page","track","identify","instances","debug","on","off","upload"];
@@ -43,7 +52,7 @@ const TIKTOK_SNIPPET = `!function (w, d, t) {
     var n = document.getElementsByTagName("script")[0];
     n.parentNode.insertBefore(e, n);
   };
-  ttq.load("${TIKTOK_PIXEL_ID}");
+  ttq.load("${pixelId}");
 }(window, document, "ttq");`;
 
 const injectTikTokSnippet = (): void => {
@@ -57,7 +66,11 @@ const injectTikTokSnippet = (): void => {
 
   const script = document.createElement('script');
   script.setAttribute('data-tiktok-pixel', 'true');
-  script.innerHTML = TIKTOK_SNIPPET;
+  script.innerHTML = tiktokSnippet(
+    isRecruitmentPath(window.location.pathname)
+      ? RECRUITMENT_TIKTOK_PIXEL_ID
+      : TIKTOK_PIXEL_ID,
+  );
   document.head.appendChild(script);
   snippetInjected = true;
 };

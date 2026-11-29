@@ -6,6 +6,7 @@ declare global {
     fbq: {
       (command: string, pixelId: string): void;
       (command: string, eventName: string, params?: Record<string, unknown>, options?: { eventID?: string }): void;
+      (command: string, pixelId: string, eventName: string, params?: Record<string, unknown>): void;
       callMethod?: (...args: unknown[]) => void;
       queue: unknown[];
       push: typeof Array.prototype.push;
@@ -23,6 +24,23 @@ declare global {
  * Ancien pixel web isolé : 860752789503495 (n'était pas le dataset des campagnes).
  */
 const FB_PIXEL_ID = '1635942027116574';
+
+/**
+ * Pixel dédié au recrutement créateurs (« Kroaze - YML », créé le 29/11/2026
+ * dans le business Agbocorp). Les pages /creators et /ambassadeur l'utilisent
+ * À LA PLACE du pixel de l'app, pour ne pas mélanger audiences et events
+ * (« Lead » voulait dire à la fois « clic télécharger l'app » et « clic
+ * s'inscrire créateur »). Le même ID est configuré dans la marque Yummeal sur
+ * Kroaze (page /candidater/yummeal). Détail :
+ * documentation/marketing/TRACKING_FUNNEL_CREATEURS_2026-11-29.md
+ */
+export const RECRUITMENT_PIXEL_ID = '1443574244109587';
+
+/** Pages du recrutement créateurs (avec ou sans préfixe de langue). */
+export const isRecruitmentPath = (pathname: string): boolean =>
+  /^(\/[a-z]{2})?\/(creators|ambassadeur)(\/|$)/.test(pathname);
+
+const initializedPixels = new Set<string>();
 
 /**
  * Vérifie si le pixel Facebook est déjà chargé
@@ -75,8 +93,13 @@ export const initFacebookPixel = (): void => {
     document.head.appendChild(script);
   }
 
-  // Initialisation avec l'ID de pixel
-  fbq('init', FB_PIXEL_ID);
+  // Initialisation avec l'ID de pixel : pixel recrutement sur les pages
+  // créateurs, pixel de l'app partout ailleurs (jamais les deux à l'arrivée).
+  const pixelId = isRecruitmentPath(window.location.pathname)
+    ? RECRUITMENT_PIXEL_ID
+    : FB_PIXEL_ID;
+  fbq('init', pixelId);
+  initializedPixels.add(pixelId);
   
   console.log('[Facebook Pixel] Initialisé avec succès');
 };
@@ -124,6 +147,29 @@ export const trackFacebookEvent = (
     console.log(`[Facebook Pixel] Événement tracké: ${eventName}`, data, options);
   } catch (error) {
     console.error(`[Facebook Pixel] Erreur lors du tracking de l'événement ${eventName}:`, error);
+  }
+};
+
+/**
+ * Envoie un event du funnel créateurs au SEUL pixel recrutement
+ * (trackSingle), même si le visiteur est arrivé par une autre page du site.
+ * @param custom true pour un event personnalisé (ex. ClickApply).
+ */
+export const trackRecruitmentEvent = (
+  eventName: string,
+  data?: Record<string, unknown>,
+  custom = false,
+): void => {
+  if (typeof window === 'undefined') return;
+  if (!isPixelLoaded()) initFacebookPixel();
+  try {
+    if (!initializedPixels.has(RECRUITMENT_PIXEL_ID)) {
+      window.fbq('init', RECRUITMENT_PIXEL_ID);
+      initializedPixels.add(RECRUITMENT_PIXEL_ID);
+    }
+    window.fbq(custom ? 'trackSingleCustom' : 'trackSingle', RECRUITMENT_PIXEL_ID, eventName, data);
+  } catch (error) {
+    console.error(`[Facebook Pixel] Erreur event recrutement ${eventName}:`, error);
   }
 };
 

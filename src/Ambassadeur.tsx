@@ -26,7 +26,7 @@ import RecBatch from './assets-amb/rec-batch.webp';
 import RecPlat from './assets-amb/rec-plat.webp';
 import RecPartage from './assets-amb/rec-partage.webp';
 import RecPrep from './assets-amb/rec-prep.webp';
-import { trackFacebookEvent } from './utils/facebookPixel';
+import { trackRecruitmentEvent } from './utils/facebookPixel';
 import { trackTikTokEvent } from './utils/tiktokPixel';
 import { STORE_URLS_DEFAUT } from './config';
 
@@ -260,7 +260,7 @@ const FAQ = [
 
 function ApplyButton({ className = '' }: { className?: string }) {
   const handleClick = () => {
-    trackFacebookEvent('Lead', { content_name: 'ambassadeur_apply' });
+    trackRecruitmentEvent('ClickApply', { content_name: 'ambassadeur_apply' }, true);
     trackTikTokEvent('ClickButton', { content_name: 'ambassadeur_apply' });
   };
   return (
@@ -371,7 +371,7 @@ function LeadForm({ source }: { source: string }) {
       });
       if (!res.ok) throw new Error(`http ${res.status}`);
       setState('done');
-      trackFacebookEvent('Lead', { content_name: 'ambassadeur_lead', source });
+      trackRecruitmentEvent('Lead', { content_name: 'ambassadeur_lead', source });
       trackTikTokEvent('SubmitForm', { content_name: 'ambassadeur_lead' });
     } catch {
       setState('error');

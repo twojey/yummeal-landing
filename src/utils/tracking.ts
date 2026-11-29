@@ -6,7 +6,7 @@
  * - Facebook Pixel
  */
 
-import { trackFacebookEvent } from './facebookPixel';
+import { isRecruitmentPath, trackFacebookEvent, trackRecruitmentEvent } from './facebookPixel';
 import { getAnonymousId } from './anonymousId';
 import { enrichEvent, normalizeEventData, isEventValid } from './eventEnricher';
 import { getDetectedTrafficSource } from './appsflyerIntegration';
@@ -144,6 +144,14 @@ export const sendEvent = async (eventName: string, data: Record<string, unknown>
  * Enregistre une vue de page
  */
 export const trackPageView = (): void => {
+  // Pages du recrutement créateurs : seulement le pixel recrutement, ni le
+  // pixel de l'app ni le CAPI serveur (qui renverrait la vue au dataset de
+  // l'app). Voir documentation/marketing/TRACKING_FUNNEL_CREATEURS_2026-11-29.md
+  if (isRecruitmentPath(window.location.pathname)) {
+    trackRecruitmentEvent('PageView', { page_path: window.location.pathname });
+    return;
+  }
+
   // event_id partagé pixel ↔ CAPI serveur pour la déduplication Meta
   const eventId = generateEventId();
 

@@ -30,7 +30,7 @@ import DishFrigo from './assets-amb/dish-frigo.webp';
 import FormatCuisine from './assets-creators/format-cuisine.webp';
 import FormatFaceCamera from './assets-creators/format-face-camera.webp';
 import FormatAppli from './assets-creators/format-appli.webp';
-import { trackFacebookEvent } from './utils/facebookPixel';
+import { trackRecruitmentEvent } from './utils/facebookPixel';
 import { trackTikTokEvent } from './utils/tiktokPixel';
 
 /*
@@ -104,7 +104,7 @@ function buildApplyUrl(): string {
 }
 
 function trackApply() {
-  trackFacebookEvent('Lead', { content_name: 'creators_apply' });
+  trackRecruitmentEvent('ClickApply', { content_name: 'creators_apply' }, true);
   trackTikTokEvent('ClickButton', { content_name: 'creators_apply' });
 }
 
@@ -436,6 +436,11 @@ const Creators: React.FC = () => {
   const endRef = useRef<HTMLElement>(null);
   const [showSticky, setShowSticky] = useState(false);
   useReveal(rootRef);
+
+  // Funnel créateurs : arrivée sur la page de vente (pixel recrutement seul).
+  useEffect(() => {
+    trackRecruitmentEvent('ViewContent', { content_name: 'creators_lp' });
+  }, []);
 
   // Bouton fixe sur mobile : visible après le hero, masqué sur le dernier appel.
   useEffect(() => {
