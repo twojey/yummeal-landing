@@ -268,9 +268,9 @@ const APP_FACTS: [React.ElementType, string][] = [
 ];
 
 const FILM = [
-  { img: FormatCuisine, alt: 'Une femme cuisine, son téléphone sur un trépied la filme', title: 'En cuisine', text: 'Tu cuisines une recette de l’appli. Tu filmes le plat.' },
   { img: FormatFaceCamera, alt: 'Une femme parle face caméra', title: 'Face caméra', text: 'Tu parles de l’appli : ton avis, une astuce, ta réaction. Pas besoin de cuisiner.' },
   { img: FormatAppli, alt: 'Une main utilise l’appli Yummeal sur un téléphone posé dans la cuisine', title: 'Avec l’appli', text: 'Tu montres l’appli : photo du frigo, recette, vidéo.' },
+  { img: FormatCuisine, alt: 'Une femme cuisine, son téléphone sur un trépied la filme', title: 'En cuisine', text: 'Tu cuisines une recette de l’appli. Tu filmes le plat.' },
 ];
 
 const PROFILES: { icon: React.ElementType; who: string; line: string }[] = [
