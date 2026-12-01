@@ -31,7 +31,7 @@ interface DetailsAutorisation {
 
 type Etape =
   | { nom: 'chargement' }
-  | { nom: 'erreur'; message: string }
+  | { nom: 'erreur'; message: string; reessayer: boolean }
   | { nom: 'connexion' }
   | { nom: 'consentement'; details: DetailsAutorisation }
   | { nom: 'redirection' };
@@ -72,7 +72,7 @@ export default function ConsentementOAuth() {
     (brute: string) => {
       const url = urlDeRetourSure(brute);
       if (!url) {
-        setEtape({ nom: 'erreur', message: t.redirectionBloquee });
+        setEtape({ nom: 'erreur', message: t.redirectionBloquee, reessayer: false });
         return;
       }
       setEtape({ nom: 'redirection' });
@@ -82,8 +82,9 @@ export default function ConsentementOAuth() {
   );
 
   const charger = useCallback(async () => {
+    setEtape({ nom: 'chargement' });
     if (!authorizationId) {
-      setEtape({ nom: 'erreur', message: t.lienInvalide });
+      setEtape({ nom: 'erreur', message: t.lienInvalide, reessayer: false });
       return;
     }
     if (decisionEnCours.current) return;
@@ -115,7 +116,7 @@ export default function ConsentementOAuth() {
           setEtape({ nom: 'connexion' });
           return;
         }
-        setEtape({ nom: 'erreur', message: t.demandeIntrouvable });
+        setEtape({ nom: 'erreur', message: t.demandeIntrouvable, reessayer: false });
         return;
       }
       if (!('authorization_id' in data)) {
@@ -125,7 +126,7 @@ export default function ConsentementOAuth() {
       }
       setEtape({ nom: 'consentement', details: data });
     } catch {
-      setEtape({ nom: 'erreur', message: t.erreurReseau });
+      setEtape({ nom: 'erreur', message: t.erreurReseau, reessayer: true });
     }
   }, [authorizationId, rediriger, t]);
 
@@ -231,13 +232,13 @@ export default function ConsentementOAuth() {
           });
       if (error || !data?.redirect_url) {
         decisionEnCours.current = false;
-        setEtape({ nom: 'erreur', message: t.demandeIntrouvable });
+        setEtape({ nom: 'erreur', message: t.demandeIntrouvable, reessayer: false });
         return;
       }
       rediriger(data.redirect_url);
     } catch {
       decisionEnCours.current = false;
-      setEtape({ nom: 'erreur', message: t.erreurReseau });
+      setEtape({ nom: 'erreur', message: t.erreurReseau, reessayer: true });
     } finally {
       setOccupe(false);
     }
@@ -259,6 +260,20 @@ export default function ConsentementOAuth() {
         <>
           <h1 className="text-xl font-semibold mb-3">{t.titreErreur}</h1>
           <p className="text-gray-700">{etape.message}</p>
+          {etape.reessayer && (
+            <button
+              type="button"
+              onClick={() => void charger()}
+              className={`${boutonPrincipal} mt-5`}
+            >
+              {t.reessayer}
+            </button>
+          )}
+          <p className="mt-5 text-sm text-gray-600">{t.sansLiaison}</p>
+          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a className="text-[#a64f1b] underline" href="https://chatgpt.com/plugins" target="_blank" rel="noreferrer">{t.relancerDansAssistant} · ChatGPT</a>
+            <a className="text-[#a64f1b] underline" href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer">{t.relancerDansAssistant} · Claude</a>
+          </div>
         </>
       );
       break;
@@ -268,6 +283,7 @@ export default function ConsentementOAuth() {
         <>
           <h1 className="text-xl font-semibold mb-2">{t.connexionTitre}</h1>
           <p className="text-sm text-gray-600 mb-5">{t.connexionIntro}</p>
+          <p className="mb-5 rounded-lg border border-[#FF8C42]/40 bg-[#FFFAF0] p-3 text-sm text-gray-700">{t.garderNavigateur}</p>
 
           <div className="flex rounded-lg bg-gray-100 p-1 mb-4" role="tablist">
             {(['lien', 'motDePasse'] as const).map((m) => (
@@ -345,6 +361,7 @@ export default function ConsentementOAuth() {
           )}
 
           <p className="mt-5 text-xs text-gray-500">{t.aideComptesSociaux}</p>
+          <p className="mt-4 text-sm text-gray-600">{t.sansLiaison}</p>
         </>
       );
       break;

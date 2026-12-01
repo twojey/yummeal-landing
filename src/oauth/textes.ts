@@ -20,6 +20,10 @@ export interface TextesConsentement {
   demandeIntrouvable: string;
   erreurReseau: string;
   redirectionBloquee: string;
+  reessayer: string;
+  relancerDansAssistant: string;
+  sansLiaison: string;
+  garderNavigateur: string;
   connexionTitre: string;
   connexionIntro: string;
   modeLien: string;
@@ -63,6 +67,12 @@ const fr: TextesConsentement = {
     'Impossible de joindre le serveur. Vérifiez votre connexion puis rechargez la page.',
   redirectionBloquee:
     "L'adresse de retour de cette application n'est pas sûre : la redirection a été bloquée.",
+  reessayer: 'Réessayer',
+  relancerDansAssistant: 'Relancer depuis ChatGPT ou Claude',
+  sansLiaison:
+    "La liaison du compte Yummeal est facultative. Revenez au chat : vous pouvez chercher des recettes avec Yummeal sans connecter ce compte.",
+  garderNavigateur:
+    "Avant d'envoyer le lien : ouvrez l'e-mail sur cet appareil, puis revenez dans ce même navigateur. Si vous l'ouvrez sur un autre appareil, la connexion ne reprendra pas ici.",
   connexionTitre: 'Connectez-vous à Yummeal',
   connexionIntro:
     "Un assistant demande l'accès à votre compte Yummeal. Identifiez-vous d'abord : vous pourrez ensuite accepter ou refuser.",
@@ -119,6 +129,12 @@ const en: TextesConsentement = {
   erreurReseau: 'Cannot reach the server. Check your connection and reload the page.',
   redirectionBloquee:
     "This application's return address is not safe: the redirect was blocked.",
+  reessayer: 'Try again',
+  relancerDansAssistant: 'Start again from ChatGPT or Claude',
+  sansLiaison:
+    'Linking your Yummeal account is optional. Return to the chat: you can search recipes with Yummeal without connecting this account.',
+  garderNavigateur:
+    'Before sending the link: open the email on this device, then return to this same browser. If you open it on another device, sign-in cannot resume here.',
   connexionTitre: 'Sign in to Yummeal',
   connexionIntro:
     'An assistant is asking to access your Yummeal account. Sign in first: you will then be able to accept or decline.',
@@ -172,6 +188,12 @@ const pl: TextesConsentement = {
   erreurReseau: 'Nie można połączyć się z serwerem. Sprawdź połączenie i odśwież stronę.',
   redirectionBloquee:
     'Adres powrotny tej aplikacji nie jest bezpieczny: przekierowanie zostało zablokowane.',
+  reessayer: 'Spróbuj ponownie',
+  relancerDansAssistant: 'Rozpocznij ponownie w ChatGPT lub Claude',
+  sansLiaison:
+    'Połączenie konta Yummeal jest opcjonalne. Wróć do rozmowy — możesz wyszukiwać przepisy w Yummeal bez łączenia tego konta.',
+  garderNavigateur:
+    'Zanim wyślesz link: otwórz e-mail na tym urządzeniu, a potem wróć do tej samej przeglądarki. Jeśli otworzysz go na innym urządzeniu, logowanie nie będzie tu kontynuowane.',
   connexionTitre: 'Zaloguj się do Yummeal',
   connexionIntro:
     'Asystent prosi o dostęp do Twojego konta Yummeal. Najpierw się zaloguj — potem możesz się zgodzić lub odmówić.',

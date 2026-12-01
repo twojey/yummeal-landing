@@ -7,6 +7,13 @@
 # dans une iframe (détournement de clic), jamais en cache. Les deux chemins
 # sont couverts : l'URL publique et le fichier vers lequel elle est réécrite.
 [[headers]]
+  for = "/mcp/open/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
+
+[[headers]]
   for = "/oauth/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
@@ -292,6 +299,14 @@
 # Authorization sont relayés ; Netlify place l'IP réelle du client en tête de
 # X-Forwarded-For, que le backend lit pour ses quotas. Doit rester AVANT le
 # catch-all.
+# Une URL `/mcp/open/:id` est une page de reprise HTTPS, réécrite vers son
+# point d'entrée statique. Cette règle précise doit précéder le proxy MCP.
+[[redirects]]
+  from = "/mcp/open/*"
+  to = "/mcp-open.html"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/mcp"
   to = "https://yummeal-server.yumhack.deno.net/mcp"

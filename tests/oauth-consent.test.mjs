@@ -109,6 +109,19 @@ describe('page de consentement OAuth', () => {
     }
   });
 
+  test('les erreurs proposent une reprise et rappellent que la liaison est facultative', () => {
+    const page = read('src/oauth/ConsentementOAuth.tsx');
+    const textes = read('src/oauth/textes.ts');
+    assert.match(page, /onClick=\{\(\) => void charger\(\)\}/, 'action Réessayer absente');
+    assert.match(page, /t\.sansLiaison/, 'aucune sortie sans liaison du compte');
+    assert.match(page, /t\.garderNavigateur/, 'consigne de reprise absente avant l’envoi e-mail');
+    assert.match(page, /chatgpt\.com\/plugins/);
+    assert.match(page, /claude\.ai\/customize\/connectors/);
+    for (const phrase of ['same browser', 'même navigateur', 'tej samej przeglądarki']) {
+      assert.ok(textes.includes(phrase), `la consigne de retour navigateur manque en ${phrase}`);
+    }
+  });
+
   test('le build produit la page hors du prérendu SEO', { skip: SANS_BUILD }, () => {
     const html = path.join(DIST, 'oauth-consent.html');
     assert.ok(fs.existsSync(html), 'dist/oauth-consent.html absent');
