@@ -19,7 +19,8 @@ describe('fiche publique MCP et reprise vers l’app', () => {
     const html = read('mcp-open.html');
     assert.match(html, /class="mcp-boot" role="status" aria-live="polite" aria-busy="true"/);
     assert.match(html, /class="mcp-spinner" aria-hidden="true"/);
-    for (const language of ['en', 'fr', 'pl', 'zh']) assert.match(html, new RegExp(`class="mcp-sr-only" lang="${language}"`));
+    assert.match(html, /class="mcp-sr-only" lang="en">Loading…/);
+    assert.doesNotMatch(html, /class="mcp-sr-only" lang="(fr|pl|zh)"/);
     assert.match(html, /<head>[\s\S]*?<noscript>\s*<style>[\s\S]*?\.mcp-boot, \.mcp-no-script \{ display: none !important; \}/);
     assert.match(html, /<body>[\s\S]*?<noscript>\s*<p class="mcp-no-script">JavaScript est nécessaire pour afficher cette recette\./);
     assert.match(read('mcp-open.html'), /src="\.\/src\/mcp-open\/main\.tsx"/);
