@@ -15,6 +15,7 @@ test('la politique décrit les données échangées par le connecteur MCP', () =
   assert.match(policy, /il ne vérifie pas si un plat respecte ces contraintes/);
   assert.match(policy, /pas le reste de votre conversation/);
   assert.match(policy, /traitement de la conversation dans l’assistant externe dépend du service utilisé/);
+  assert.match(policy, /Lorsque le suivi est activé, certaines informations techniques du connecteur public MCP peuvent aussi servir à mesurer le fonctionnement de la recherche/);
 });
 
 test('la politique nomme les mesures et prestataires observés sans promettre une rétention inconnue', () => {

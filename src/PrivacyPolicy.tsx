@@ -13,7 +13,7 @@ const PrivacyPolicy: React.FC = () => (
     </p>
     <h2 className="text-xl font-semibold mt-6 mb-2">Utilisation des données</h2>
     <p>
-      Vos données sont utilisées pour fournir les services Yummeal et en mesurer le fonctionnement.
+      Vos données sont utilisées pour fournir les services Yummeal. Lorsque le suivi est activé, certaines informations techniques du connecteur public MCP peuvent aussi servir à mesurer le fonctionnement de la recherche.
     </p>
     <h2 className="text-xl font-semibold mt-6 mb-2">Connecteur public de recherche MCP</h2>
     <p>
