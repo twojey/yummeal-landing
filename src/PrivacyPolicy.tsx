@@ -28,6 +28,10 @@ const PrivacyPolicy: React.FC = () => (
     <p className="mt-3">
       Le serveur conserve en mémoire un cache de recherche pendant dix minutes au maximum. Sa clé utilise notamment les identifiants des ingrédients reconnus, les exclusions normalisées et les filtres de recherche. Pour limiter les abus, l’adresse IP transmise par le proxy sert aussi à appliquer des quotas ; les clés de quota sont configurées pour expirer après trente minutes pour les recherches et deux heures pour les requêtes de protocole.
     </p>
+    <h2 className="text-xl font-semibold mt-6 mb-2">Accès MCP avec authentification</h2>
+    <p>
+      Le serveur expose une adresse MCP distincte, protégée par OAuth. Les requêtes sans authentification valide y sont refusées. Les traitements associés aux appels authentifiés sont distincts des recherches publiques décrites ci-dessus.
+    </p>
     <h2 className="text-xl font-semibold mt-6 mb-2">Sécurité</h2>
     <p>
       Nous mettons en œuvre des mesures de sécurité pour protéger vos informations contre tout accès non autorisé.
