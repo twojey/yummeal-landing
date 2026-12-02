@@ -58,6 +58,21 @@ describe('fiche publique MCP et reprise vers l’app', () => {
     assert.doesNotMatch(page, /dangerouslySetInnerHTML/);
   });
 
+  test('la source de miniature YouTube est indiquée seulement pour i.ytimg.com dans chaque langue', () => {
+    const page = read('src/mcp-open/RepriseRecetteMcp.tsx');
+    assert.match(page, /url\.hostname\.toLowerCase\(\) === 'i\.ytimg\.com'/);
+    assert.match(page, /isYouTubeThumbnail\(image\) && <p/);
+    assert.match(page, /onLoad=\{\(\) => setImageLoaded\(true\)\}/);
+    assert.match(page, /onError=\{\(\) => setImageLoaded\(false\)\}/);
+    assert.match(page, /visibility: imageLoaded \? 'visible' : 'hidden'/);
+    for (const label of [
+      'Image source : YouTube',
+      'Image source: YouTube',
+      'Źródło obrazu: YouTube',
+      '图片来源：YouTube',
+    ]) assert.ok(page.includes(label), `libellé absent: ${label}`);
+  });
+
   test('le CTA ne vise que la même recette et ne redirige pas vers une offre en boutique', () => {
     const page = read('src/mcp-open/RepriseRecetteMcp.tsx');
     assert.match(page, /yummeal:\/\/recipe\/\$\{encodeURIComponent\(id\)\}/);

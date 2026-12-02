@@ -9,12 +9,16 @@ type Recipe = {
   ingredients: { name: string | null; amount: string | null; unit: string | null; optional: boolean }[];
 };
 const TEXT = {
-  fr: { loading: 'On prépare ta recette…', error: 'Cette recette est indisponible.', home: 'Accueil', eyebrow: 'À TABLE AVEC YUMMEAL', ingredients: 'Ingrédients', steps: 'Préparation', video: 'Voir la vidéo', app: 'Ouvrir dans Yummeal', ifInstalled: 'si l’app est installée', servings: 'personnes', translation: 'Cette recette est affichée dans une autre langue.', noSteps: 'Les étapes ne sont pas disponibles.', optional: 'facultatif', ctaTitle: 'Continuer avec cette recette', ctaDetail: 'Ouvre cette recette dans l’application Yummeal si elle est installée.', close: 'Réduire le bandeau', recipe: 'Voir la recette' },
-  en: { loading: 'Getting your recipe ready…', error: 'This recipe is unavailable.', home: 'Home', eyebrow: 'COOK WITH YUMMEAL', ingredients: 'Ingredients', steps: 'Preparation', video: 'Watch video', app: 'Open in Yummeal', ifInstalled: 'if installed', servings: 'servings', translation: 'This recipe is displayed in another language.', noSteps: 'Instructions are not available.', optional: 'optional', ctaTitle: 'Continue with this recipe', ctaDetail: 'Open this recipe in the Yummeal app if it is installed.', close: 'Minimize banner', recipe: 'See the recipe' },
-  pl: { loading: 'Przygotowujemy Twój przepis…', error: 'Ten przepis jest niedostępny.', home: 'Strona główna', eyebrow: 'GOTUJ Z YUMMEAL', ingredients: 'Składniki', steps: 'Przygotowanie', video: 'Obejrzyj film', app: 'Otwórz w Yummeal', ifInstalled: 'jeśli aplikacja jest zainstalowana', servings: 'porcje', translation: 'Ten przepis jest wyświetlany w innym języku.', noSteps: 'Instrukcje są niedostępne.', optional: 'opcjonalnie', ctaTitle: 'Kontynuuj z tym przepisem', ctaDetail: 'Otwórz ten przepis w aplikacji Yummeal, jeśli jest zainstalowana.', close: 'Zminimalizuj baner', recipe: 'Zobacz przepis' },
-  zh: { loading: '正在准备食谱…', error: '无法找到此食谱。', home: '首页', eyebrow: '和 YUMMEAL 一起做饭', ingredients: '食材', steps: '做法', video: '观看视频', app: '在 Yummeal 中打开', ifInstalled: '需已安装应用', servings: '份', translation: '此食谱暂未提供所选语言版本。', noSteps: '暂无烹饪步骤。', optional: '可选', ctaTitle: '继续查看此食谱', ctaDetail: '仅在已安装 Yummeal 应用时可打开此食谱；网页食谱仍可继续查看。', close: '收起横幅', recipe: '查看食谱' },
+  fr: { loading: 'On prépare ta recette…', error: 'Cette recette est indisponible.', home: 'Accueil', eyebrow: 'À TABLE AVEC YUMMEAL', ingredients: 'Ingrédients', steps: 'Préparation', video: 'Voir la vidéo', imageSource: 'Image source : YouTube', app: 'Ouvrir dans Yummeal', ifInstalled: 'si l’app est installée', servings: 'personnes', translation: 'Cette recette est affichée dans une autre langue.', noSteps: 'Les étapes ne sont pas disponibles.', optional: 'facultatif', ctaTitle: 'Continuer avec cette recette', ctaDetail: 'Ouvre cette recette dans l’application Yummeal si elle est installée.', close: 'Réduire le bandeau', recipe: 'Voir la recette' },
+  en: { loading: 'Getting your recipe ready…', error: 'This recipe is unavailable.', home: 'Home', eyebrow: 'COOK WITH YUMMEAL', ingredients: 'Ingredients', steps: 'Preparation', video: 'Watch video', imageSource: 'Image source: YouTube', app: 'Open in Yummeal', ifInstalled: 'if installed', servings: 'servings', translation: 'This recipe is displayed in another language.', noSteps: 'Instructions are not available.', optional: 'optional', ctaTitle: 'Continue with this recipe', ctaDetail: 'Open this recipe in the Yummeal app if it is installed.', close: 'Minimize banner', recipe: 'See the recipe' },
+  pl: { loading: 'Przygotowujemy Twój przepis…', error: 'Ten przepis jest niedostępny.', home: 'Strona główna', eyebrow: 'GOTUJ Z YUMMEAL', ingredients: 'Składniki', steps: 'Przygotowanie', video: 'Obejrzyj film', imageSource: 'Źródło obrazu: YouTube', app: 'Otwórz w Yummeal', ifInstalled: 'jeśli aplikacja jest zainstalowana', servings: 'porcje', translation: 'Ten przepis jest wyświetlany w innym języku.', noSteps: 'Instrukcje są niedostępne.', optional: 'opcjonalnie', ctaTitle: 'Kontynuuj z tym przepisem', ctaDetail: 'Otwórz ten przepis w aplikacji Yummeal, jeśli jest zainstalowana.', close: 'Zminimalizuj baner', recipe: 'Zobacz przepis' },
+  zh: { loading: '正在准备食谱…', error: '无法找到此食谱。', home: '首页', eyebrow: '和 YUMMEAL 一起做饭', ingredients: '食材', steps: '做法', video: '观看视频', imageSource: '图片来源：YouTube', app: '在 Yummeal 中打开', ifInstalled: '需已安装应用', servings: '份', translation: '此食谱暂未提供所选语言版本。', noSteps: '暂无烹饪步骤。', optional: '可选', ctaTitle: '继续查看此食谱', ctaDetail: '仅在已安装 Yummeal 应用时可打开此食谱；网页食谱仍可继续查看。', close: '收起横幅', recipe: '查看食谱' },
 };
 function https(value: string | null): string | undefined { try { const url = new URL(value ?? ''); return url.protocol === 'https:' ? url.href : undefined; } catch { return undefined; } }
+function isYouTubeThumbnail(value: string | undefined): boolean {
+  if (!value) return false;
+  try { const url = new URL(value); return url.protocol === 'https:' && url.hostname.toLowerCase() === 'i.ytimg.com'; } catch { return false; }
+}
 function youtubeEmbed(value: string | undefined): string | undefined {
   if (!value) return undefined;
   const url = new URL(value); const host = url.hostname.toLowerCase();
@@ -28,6 +32,7 @@ export default function RepriseRecetteMcp() {
   const t = TEXT[lang];
   const id = useMemo(() => { try { return decodeURIComponent(window.location.pathname.split('/')[3] ?? ''); } catch { return ''; } }, []);
   const [recipe, setRecipe] = useState<Recipe | null>(null);
+  const [imageLoaded, setImageLoaded] = useState(false);
   const [error, setError] = useState(false);
   const [bannerOpen, setBannerOpen] = useState(true);
   useEffect(() => {
@@ -36,7 +41,7 @@ export default function RepriseRecetteMcp() {
     const controller = new AbortController();
     fetch(`/mcp/recipe/${encodeURIComponent(id)}?lang=${lang}`, { signal: controller.signal })
       .then(r => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
-      .then(data => { setRecipe(data); document.title = `${data.title} — Yummeal`; })
+      .then(data => { setImageLoaded(false); setRecipe(data); document.title = `${data.title} — Yummeal`; })
       .catch(e => { if (e.name !== 'AbortError') setError(true); });
     return () => controller.abort();
   }, [id, lang]);
@@ -57,7 +62,7 @@ export default function RepriseRecetteMcp() {
       {error ? <p role="alert" className="mx-auto max-w-6xl px-6 py-20">{t.error}</p> : !recipe ? <p role="status" className="mx-auto max-w-6xl px-6 py-20">{t.loading}</p> : <>
         <section className="mx-auto grid max-w-6xl gap-8 px-5 pb-10 pt-9 sm:px-8 sm:pt-14 md:grid-cols-2 md:items-center md:gap-14 md:pb-16">
           <div className="md:order-2">
-            {image ? <img src={image} alt={recipe.title} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[0_16px_45px_rgba(114,76,45,0.14)]" /> : <div className="flex aspect-[4/3] items-center justify-center rounded-[2rem] bg-[#ffead9]"><ChefHat size={54} className="text-[#e57b3b]" aria-hidden="true" /></div>}
+            {image ? <><img src={image} alt={recipe.title} onLoad={() => setImageLoaded(true)} onError={() => setImageLoaded(false)} className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[0_16px_45px_rgba(114,76,45,0.14)]" />{isYouTubeThumbnail(image) && <p aria-hidden={!imageLoaded} style={{ visibility: imageLoaded ? 'visible' : 'hidden' }} className="mt-2 text-xs text-[#786a60]">{t.imageSource}</p>}</> : <div className="flex aspect-[4/3] items-center justify-center rounded-[2rem] bg-[#ffead9]"><ChefHat size={54} className="text-[#e57b3b]" aria-hidden="true" /></div>}
           </div>
           <div className="md:order-1">
             <p className="mb-4 text-xs font-bold tracking-[0.18em] text-[#c96b32]">{t.eyebrow}</p>
