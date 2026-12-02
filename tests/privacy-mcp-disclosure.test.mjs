@@ -11,7 +11,8 @@ test('la politique décrit les données échangées par le connecteur MCP', () =
   assert.match(policy, /champ d’envie est actuellement reçu par le serveur mais ignoré par cette recherche/);
   assert.match(policy, /outil distinct transmet son nom court/);
   assert.match(policy, /vos contraintes alimentaires/);
-  assert.match(policy, /cette recherche ne vérifie pas les allergies ni les régimes/);
+  assert.match(policy, /Si des contraintes sont transmises avec le nom, le serveur refuse cette recherche/);
+  assert.match(policy, /il ne vérifie pas si un plat respecte ces contraintes/);
   assert.match(policy, /pas le reste de votre conversation/);
   assert.match(policy, /traitement de la conversation dans l’assistant externe dépend du service utilisé/);
 });
@@ -19,10 +20,13 @@ test('la politique décrit les données échangées par le connecteur MCP', () =
 test('la politique nomme les mesures et prestataires observés sans promettre une rétention inconnue', () => {
   const policy = read('src/PrivacyPolicy.tsx');
 
-  assert.match(policy, /PostHog/);
+  assert.match(policy, /code du serveur prévoit l’envoi à PostHog/);
+  assert.match(policy, /quand cet envoi est activé/);
   assert.match(policy, /compteurs d’ingrédients et de résultats/);
   assert.match(policy, /durée de la recherche et son statut/);
   assert.match(policy, /Le texte des ingrédients n’est pas inclus/);
+  assert.match(policy, /La redirection vers l’application ne déclenche pas à elle seule l’événement de clic/);
+  assert.match(policy, /route de suivi distincte doit être appelée/);
   assert.match(policy, /identifiant public de la recette/);
   assert.match(policy, /cache de recherche pendant dix minutes au maximum/);
   assert.match(policy, /adresse IP transmise par le proxy/);
