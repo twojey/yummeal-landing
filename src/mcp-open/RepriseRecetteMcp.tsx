@@ -28,7 +28,11 @@ function youtubeEmbed(value: string | undefined): string | undefined {
 function stepText(step: unknown): string { if (typeof step === 'string') return step; if (step && typeof step === 'object') { const x = step as Record<string, unknown>; const value = x.description ?? x.text ?? x.instruction; return typeof value === 'string' ? value : ''; } return ''; }
 
 export default function RepriseRecetteMcp() {
-  const lang = useMemo(() => resolveMcpLocale(navigator.languages ?? [], navigator.language), []);
+  const lang = useMemo(() => resolveMcpLocale(
+    navigator.languages ?? [],
+    navigator.language,
+    new URLSearchParams(window.location.search).get('lang'),
+  ), []);
   const t = TEXT[lang];
   const id = useMemo(() => { try { return decodeURIComponent(window.location.pathname.split('/')[3] ?? ''); } catch { return ''; } }, []);
   const [recipe, setRecipe] = useState<Recipe | null>(null);

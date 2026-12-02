@@ -41,6 +41,7 @@ describe('fiche publique MCP et reprise vers l’app', () => {
 
   test('la fiche valide l’identifiant et ne demande pas de compte', () => {
     const page = read('src/mcp-open/RepriseRecetteMcp.tsx');
+    assert.match(page, /new URLSearchParams\(window\.location\.search\)\.get\('lang'\)/);
     assert.match(page, /decodeURIComponent\(window\.location\.pathname\.split\('\/'\)\[3\]/);
     assert.match(page, /\^\[A-Za-z0-9_-\]\{1,64\}\$/);
     assert.match(page, /fetch\(`\/mcp\/recipe\/\$\{encodeURIComponent\(id\)\}\?lang=\$\{lang\}`/);
