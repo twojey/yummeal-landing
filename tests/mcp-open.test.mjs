@@ -16,6 +16,8 @@ describe('fiche publique MCP et reprise vers l’app', () => {
   test('la fiche utilise une entrée autonome et reste exclue de l’indexation', () => {
     assert.match(read('vite.config.ts'), /mcpOpen:\s*resolve\(__dirname, 'mcp-open\.html'\)/);
     assert.match(read('mcp-open.html'), /name="robots" content="noindex, nofollow"/);
+    assert.match(read('mcp-open.html'), /class="mcp-boot" role="status" aria-live="polite"/);
+    assert.match(read('mcp-open.html'), /On prépare ta recette…/);
     assert.match(read('mcp-open.html'), /src="\.\/src\/mcp-open\/main\.tsx"/);
     assert.match(read('src/mcp-open/main.tsx'), /RepriseRecetteMcp/);
   });

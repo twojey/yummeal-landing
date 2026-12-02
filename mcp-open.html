@@ -6,10 +6,18 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="origin" />
     <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <style>
+      #root:empty { min-height: 100vh; background: #fffaF0; }
+      .mcp-boot { box-sizing: border-box; min-height: 100vh; padding: 5rem 1.5rem; color: #333; font: 500 1rem/1.5 system-ui, sans-serif; }
+      .mcp-boot p { max-width: 72rem; margin: 0 auto; }
+    </style>
     <title>Reprendre cette recette — Yummeal</title>
   </head>
   <body>
     <div id="root">
+      <main class="mcp-boot" role="status" aria-live="polite">
+        <p>On prépare ta recette…</p>
+      </main>
       <noscript>JavaScript est nécessaire pour reprendre cette recette dans Yummeal.</noscript>
     </div>
     <script type="module" src="./src/mcp-open/main.tsx"></script>
