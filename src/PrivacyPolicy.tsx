@@ -9,11 +9,21 @@ const PrivacyPolicy: React.FC = () => (
     </p>
     <h2 className="text-xl font-semibold mt-6 mb-2">Collecte des données</h2>
     <p>
-      Nous collectons uniquement les informations nécessaires au fonctionnement de l’application, telles que les ingrédients de votre frigo et vos préférences de recettes. Aucune donnée personnelle sensible n’est requise.
+      Nous collectons les informations que vous choisissez de renseigner et celles nécessaires au fonctionnement des services Yummeal, notamment les ingrédients et les préférences de recettes. Une allergie ou une exclusion alimentaire que vous saisissez peut révéler une information liée à la santé.
     </p>
     <h2 className="text-xl font-semibold mt-6 mb-2">Utilisation des données</h2>
     <p>
-      Vos données sont utilisées uniquement pour générer votre livre de recettes personnalisé et améliorer votre expérience utilisateur. Nous ne partageons pas vos données avec des tiers.
+      Vos données sont utilisées pour fournir les services Yummeal et en mesurer le fonctionnement.
+    </p>
+    <h2 className="text-xl font-semibold mt-6 mb-2">Assistants IA et connecteur MCP</h2>
+    <p>
+      Lorsque vous utilisez le connecteur public MCP de Yummeal depuis un assistant externe, celui-ci transmet au serveur Yummeal les ingrédients et contraintes que vous lui demandez d’utiliser pour rechercher des recettes dans le catalogue. Le connecteur public ne demande pas de compte Yummeal. Le serveur reçoit les arguments de recherche nécessaires à l’outil, et non le reste de votre conversation avec l’assistant. Le traitement de la conversation dans l’assistant externe dépend du service utilisé.
+    </p>
+    <p className="mt-3">
+      Pour mesurer le fonctionnement du connecteur, le serveur envoie à PostHog des événements techniques qui peuvent contenir le type de client, des compteurs d’ingrédients et de résultats, la durée de la recherche et son statut. Le texte des ingrédients n’est pas inclus dans ces événements. Le point de suivi d’un clic, lorsqu’il est appelé, transmet aussi l’identifiant public de la recette.
+    </p>
+    <p className="mt-3">
+      Le serveur conserve en mémoire un cache de recherche pendant dix minutes au maximum. Sa clé utilise notamment les identifiants des ingrédients reconnus, les exclusions normalisées et les filtres de recherche. Pour limiter les abus, l’adresse IP transmise par le proxy sert aussi à appliquer des quotas ; les clés de quota sont configurées pour expirer après trente minutes pour les recherches et deux heures pour les requêtes de protocole.
     </p>
     <h2 className="text-xl font-semibold mt-6 mb-2">Sécurité</h2>
     <p>
