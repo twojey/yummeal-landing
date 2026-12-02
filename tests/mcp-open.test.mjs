@@ -28,6 +28,8 @@ describe('fiche publique MCP et reprise vers l’app', () => {
     assert.ok(proxy > page, 'le proxy MCP passerait avant la fiche publique');
     assert.equal(redirs[page].to, '/mcp-open.html');
     assert.equal(redirs[page].status, 200);
+    assert.ok(redirs.some((r) => r.from === '/mcp' && r.to.endsWith('/mcp') && r.status === 200));
+    assert.ok(redirs.some((r) => r.from === '/mcp/*' && r.to.endsWith('/mcp/:splat') && r.status === 200));
   });
 
   test('la fiche valide l’identifiant et ne demande pas de compte', () => {
@@ -55,6 +57,11 @@ describe('fiche publique MCP et reprise vers l’app', () => {
     assert.match(page, /ctaTitle: 'Continuer avec cette recette'/);
     assert.match(page, /ctaTitle: 'Continue with this recipe'/);
     assert.match(page, /ctaTitle: 'Kontynuuj z tym przepisem'/);
+    assert.match(page, /ifInstalled: 'si l’app est installée'/);
+    assert.match(page, /ifInstalled: 'if installed'/);
+    assert.match(page, /ifInstalled: 'jeśli aplikacja jest zainstalowana'/);
+    assert.match(page, /需已安装应用/);
+    assert.match(page, /navigator\.languages/);
     assert.match(page, /if it is installed/);
     assert.doesNotMatch(page, /apps\.apple\.com|play\.google\.com|STORE_URLS|abonnement|subscription|upgrade/i);
   });
