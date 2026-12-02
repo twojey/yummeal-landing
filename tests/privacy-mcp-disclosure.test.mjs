@@ -20,16 +20,20 @@ test('la politique décrit les données échangées par le connecteur MCP', () =
 test('la politique nomme les mesures et prestataires observés sans promettre une rétention inconnue', () => {
   const policy = read('src/PrivacyPolicy.tsx');
 
-  assert.match(policy, /code du serveur prévoit l’envoi à PostHog/);
-  assert.match(policy, /quand cet envoi est activé/);
+  assert.match(policy, /Lorsque le suivi est activé dans la configuration du serveur et que la clé <code>POSTHOG_API_KEY<\/code> est renseignée/);
+  assert.match(policy, /<code>mcp_tool_called<\/code>/);
+  assert.match(policy, /<code>mcp_zero_results<\/code>/);
+  assert.match(policy, /<code>mcp_db_latency<\/code>/);
+  assert.match(policy, /<code>mcp_quota_refused<\/code>/);
   assert.match(policy, /compteurs d’ingrédients et de résultats/);
-  assert.match(policy, /nom de l’événement .* recherche, un résultat vide, une mesure de latence ou un quota refusé/);
-  assert.match(policy, /Ces exemples ne couvrent pas tous les événements ni toutes les erreurs/);
+  assert.match(policy, /l’étape ou la raison d’un résultat vide/);
   assert.match(policy, /identifiant aléatoire distinct/);
-  assert.match(policy, /un nouvel identifiant est généré pour chaque événement/);
-  assert.match(policy, /Le texte des ingrédients n’est pas inclus/);
-  assert.match(policy, /La redirection vers l’application ne déclenche pas à elle seule l’événement de clic/);
-  assert.match(policy, /route de suivi distincte doit être appelée/);
+  assert.match(policy, /Le texte des ingrédients n’est pas inclus dans ces événements PostHog/);
+  assert.match(policy, /journaux techniques du serveur/);
+  assert.match(policy, /motifs de requêtes rejetées et des erreurs techniques de recherche/);
+  assert.match(policy, /clé <code>mcp-proto:&lt;IP résolue&gt;<\/code>/);
+  assert.match(policy, /<code>mcp_deeplink_opened<\/code>/);
+  assert.match(policy, /la redirection GET vers l’application ne l’appelle pas automatiquement/);
   assert.match(policy, /identifiant public de la recette/);
   assert.match(policy, /cache de recherche pendant dix minutes au maximum/);
   assert.match(policy, /adresse IP transmise par le proxy/);
