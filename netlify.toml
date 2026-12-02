@@ -309,13 +309,13 @@
 
 [[redirects]]
   from = "/mcp"
-  to = "https://yummeal-server-xscgca109za6.yumhack.deno.net/mcp"
+  to = "https://yummeal-server-75r6wqk7revx.yumhack.deno.net/mcp"
   status = 200
   force = true
 
 [[redirects]]
   from = "/mcp/*"
-  to = "https://yummeal-server-xscgca109za6.yumhack.deno.net/mcp/:splat"
+  to = "https://yummeal-server-75r6wqk7revx.yumhack.deno.net/mcp/:splat"
   status = 200
   force = true
 
