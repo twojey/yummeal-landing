@@ -17,7 +17,11 @@ describe('fiche publique MCP et reprise vers l’app', () => {
     assert.match(read('vite.config.ts'), /mcpOpen:\s*resolve\(__dirname, 'mcp-open\.html'\)/);
     assert.match(read('mcp-open.html'), /name="robots" content="noindex, nofollow"/);
     assert.match(read('mcp-open.html'), /class="mcp-boot" role="status" aria-live="polite"/);
-    assert.match(read('mcp-open.html'), /On prépare ta recette…/);
+    assert.match(read('mcp-open.html'), /lang="en">Preparing/);
+    assert.match(read('mcp-open.html'), /lang="fr">Préparation/);
+    assert.match(read('mcp-open.html'), /lang="pl">Przygotowanie/);
+    assert.match(read('mcp-open.html'), /lang="zh">正在准备/);
+    assert.match(read('mcp-open.html'), /<noscript>[\s\S]*\.mcp-boot \{ display: none !important; \}/);
     assert.match(read('mcp-open.html'), /src="\.\/src\/mcp-open\/main\.tsx"/);
     assert.match(read('src/mcp-open/main.tsx'), /RepriseRecetteMcp/);
   });
