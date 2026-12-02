@@ -23,7 +23,10 @@ test('la politique nomme les mesures et prestataires observés sans promettre un
   assert.match(policy, /code du serveur prévoit l’envoi à PostHog/);
   assert.match(policy, /quand cet envoi est activé/);
   assert.match(policy, /compteurs d’ingrédients et de résultats/);
-  assert.match(policy, /durée de la recherche et son statut/);
+  assert.match(policy, /nom de l’événement .* recherche, un résultat vide, une mesure de latence ou un quota refusé/);
+  assert.match(policy, /Ces exemples ne couvrent pas tous les événements ni toutes les erreurs/);
+  assert.match(policy, /identifiant aléatoire distinct/);
+  assert.match(policy, /un nouvel identifiant est généré pour chaque événement/);
   assert.match(policy, /Le texte des ingrédients n’est pas inclus/);
   assert.match(policy, /La redirection vers l’application ne déclenche pas à elle seule l’événement de clic/);
   assert.match(policy, /route de suivi distincte doit être appelée/);
