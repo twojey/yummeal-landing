@@ -5,10 +5,12 @@ import { read } from './lib/sources.mjs';
 test('la politique décrit les données échangées par le connecteur MCP', () => {
   const policy = read('src/PrivacyPolicy.tsx');
 
-  assert.match(policy, /connecteur public MCP de Yummeal/);
-  assert.match(policy, /ingrédients et contraintes/);
-  assert.match(policy, /ne demande pas de compte Yummeal/);
-  assert.match(policy, /non le reste de votre conversation/);
+  assert.match(policy, /outil public de recherche, sans liaison de compte Yummeal/);
+  assert.match(policy, /ingrédients, les exclusions alimentaires, le temps maximal, le nombre de convives, le régime indiqué/);
+  assert.match(policy, /une envie formulée en texte libre, qui peut mentionner un plat/);
+  assert.match(policy, /champ d’envie est actuellement ignoré par la recherche/);
+  assert.match(policy, /il n’existe pas de champ distinct pour le nom d’un plat/);
+  assert.match(policy, /pas le reste de votre conversation/);
   assert.match(policy, /traitement de la conversation dans l’assistant externe dépend du service utilisé/);
 });
 

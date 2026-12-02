@@ -15,9 +15,9 @@ const PrivacyPolicy: React.FC = () => (
     <p>
       Vos données sont utilisées pour fournir les services Yummeal et en mesurer le fonctionnement.
     </p>
-    <h2 className="text-xl font-semibold mt-6 mb-2">Assistants IA et connecteur MCP</h2>
+    <h2 className="text-xl font-semibold mt-6 mb-2">Connecteur public de recherche MCP</h2>
     <p>
-      Lorsque vous utilisez le connecteur public MCP de Yummeal depuis un assistant externe, celui-ci transmet au serveur Yummeal les ingrédients et contraintes que vous lui demandez d’utiliser pour rechercher des recettes dans le catalogue. Le connecteur public ne demande pas de compte Yummeal. Le serveur reçoit les arguments de recherche nécessaires à l’outil, et non le reste de votre conversation avec l’assistant. Le traitement de la conversation dans l’assistant externe dépend du service utilisé.
+      Cette information concerne l’outil public de recherche, sans liaison de compte Yummeal. Depuis un assistant externe, les arguments transmis au serveur peuvent inclure les ingrédients, les exclusions alimentaires, le temps maximal, le nombre de convives, le régime indiqué et une envie formulée en texte libre, qui peut mentionner un plat. Le serveur reçoit ces arguments, pas le reste de votre conversation. Le champ d’envie est actuellement ignoré par la recherche ; il n’existe pas de champ distinct pour le nom d’un plat. Le traitement de la conversation dans l’assistant externe dépend du service utilisé.
     </p>
     <p className="mt-3">
       Pour mesurer le fonctionnement du connecteur, le serveur envoie à PostHog des événements techniques qui peuvent contenir le type de client, des compteurs d’ingrédients et de résultats, la durée de la recherche et son statut. Le texte des ingrédients n’est pas inclus dans ces événements. Le point de suivi d’un clic, lorsqu’il est appelé, transmet aussi l’identifiant public de la recette.
