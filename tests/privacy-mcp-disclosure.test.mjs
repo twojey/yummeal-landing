@@ -48,8 +48,7 @@ test('la politique distingue l’endpoint MCP protégé des outils publics', () 
   const policy = read('src/PrivacyPolicy.tsx');
 
   assert.match(policy, /Accès MCP avec authentification/);
-  assert.match(policy, /adresse MCP distincte, protégée par OAuth/);
-  assert.match(policy, /requêtes sans authentification valide y sont refusées/);
-  assert.match(policy, /traitements associés aux appels authentifiés sont distincts des recherches publiques/);
+  assert.match(policy, /<code>\/mcp\/compte<\/code> est protégé par OAuth/);
+  assert.match(policy, /requêtes sans authentification valide vers cet endpoint sont refusées/);
   assert.doesNotMatch(policy, /compte_yummeal|60 secondes au maximum/);
 });

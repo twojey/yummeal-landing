@@ -30,7 +30,7 @@ const PrivacyPolicy: React.FC = () => (
     </p>
     <h2 className="text-xl font-semibold mt-6 mb-2">Accès MCP avec authentification</h2>
     <p>
-      Le serveur expose une adresse MCP distincte, protégée par OAuth. Les requêtes sans authentification valide y sont refusées. Les traitements associés aux appels authentifiés sont distincts des recherches publiques décrites ci-dessus.
+      L’endpoint <code>/mcp/compte</code> est protégé par OAuth. Les requêtes sans authentification valide vers cet endpoint sont refusées.
     </p>
     <h2 className="text-xl font-semibold mt-6 mb-2">Sécurité</h2>
     <p>
